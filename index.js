@@ -1,26 +1,19 @@
-// Import datejs
+// Import datejs for date formatting
 require("datejs");
 
+// Function to combine arrays of usernames and add today's date
 function combineUsers(...args) {
   const combinedObject = {
-    users: [],
+    // Merge all arrays into one
+    users: args.flat(),
+    // Add today's date
+    merge_date: new Date().toString("M/d/yyyy"),
   };
-
-  for (let i = 0; i < args.length; i++) {
-    const userArray = args[i];
-    combinedObject.users.push(...userArray);
-  }
-
-  combinedObject.merge_date = new Date().toString("M/d/yyyy");
 
   return combinedObject;
 }
-// Example usage:
-const result = combineUsers(["james", "sara"], ["daniel", "done"], ["david"]);
 
-//console.log(result);
-
-// Export for tests
+// Export as object with property combineUsers
 module.exports = {
-  ...(typeof combineUsers !== "undefined" && { combineUsers }),
+  combineUsers,
 };
